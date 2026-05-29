@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // دالة للتحقق من تسجيل الدخول
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // دالة للتحقق من الأدمن
+    function isAdmin() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // دالة للتحقق من المساعد أو الأدمن
+    function isStaff() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'assistant'];
+    }
+
+    // المستخدمون
+    match /users/{userId} {
+      allow read: if isStaff();
+      allow create: if isAdmin() || (
+        isAuthenticated() &&
+        request.auth.uid == userId &&
+        request.resource.data.email == request.auth.token.email &&
+        request.resource.data.role == 'assistant'
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // الطلبة - الأدمن والمساعدون يقدروا يضيفوا ويحذفوا ويعدلوا
+    match /students/{studentId} {
+      allow read: if isStaff();
+      allow create, update, delete: if isStaff();
+    }
+
+    // المجموعات
+    match /groups/{groupId} {
+      allow read: if isStaff();
+      allow write: if isStaff();
+    }
+
+    // الحضور
+    match /attendance/{recordId} {
+      allow read: if isStaff();
+      allow create: if isStaff();
+      allow update, delete: if isAdmin();
+    }
+
+    // المدفوعات
+    match /payments/{paymentId} {
+      allow read: if isStaff();
+      allow create: if isStaff();
+      allow update, delete: if isStaff();
+    }
+  }
+}

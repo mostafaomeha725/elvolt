@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "644558513520",
+    "project_id": "center-app-df3fc",
+    "storage_bucket": "center-app-df3fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:644558513520:android:dfe0d65d9a28a61cf41bb5",
+        "android_client_info": {
+          "package_name": "com.center.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-ZhZyo9d8zYfNSLvZ4Xd3Sg6SFuAIRfU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
